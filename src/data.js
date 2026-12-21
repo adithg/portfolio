@@ -1,8 +1,8 @@
 // Content sourced from Resume 2026
 export const PROFILE = {
   name: ['ADITH', 'GANGALAKUNTA'],
-  role: 'software engineer / ai + prediction markets',
-  sub: 'I build AI pipelines and market infrastructure: RAG systems in production, trading engines, and the apps on top.',
+  role: 'software engineer / ai agents + evals',
+  sub: 'I build AI agents and the infrastructure that keeps them honest: agent harnesses, prompt-injection evals, production RAG, and trading systems.',
   email: 'adithg@gmail.com',
   links: {
     github: 'https://github.com/adithg',
@@ -14,11 +14,27 @@ export const PROFILE = {
 
 export const WORK = [
   {
+    name: 'inject-bench',
+    viz: 'bars',
+    stack: 'Python / Playwright / Chrome',
+    desc: 'End-to-end prompt-injection benchmark for browser agents: a multi-step agent that browses, clicks, types and submits, attacked by 7 injection styles and scored by a canary-exfiltration oracle instead of an LLM judge.',
+    stat: ['undefended agents hijacked on 57-75% of attack pages', 'permission layer blocked 33/33 out-of-scope attacks', 'in-scope misdirection still succeeds 17/20'],
+    links: [{ label: 'github', href: 'https://github.com/adithg/inject-bench' }],
+  },
+  {
+    name: 'Agent Harness',
+    viz: 'mesh',
+    stack: 'Claude Code / Codex / Python / launchd',
+    desc: 'My own 24/7 autonomous agent loop: a supervisor runs scheduled headless agent beats, I steer it over Telegram, and guardrails block spending or sending anything without my approval. Custom Claude Code skills and subagents, with Codex as a second agent, on a free-LLM gateway I built.',
+    stat: ['runs 24/7 unattended', 'provider fallback when models are deprecated'],
+    links: [{ label: 'github', href: 'https://github.com/adithg' }],
+  },
+  {
     name: 'Shake',
     viz: 'market',
     stack: 'Swift / SwiftUI / Supabase / LSMR',
-    desc: 'Real-money social prediction markets on iOS: user-created markets priced by a custom LSMR market maker, friend wagers, and Polymarket-style price charts.',
-    stat: ['custom market maker', 'wallet with RLS', 'real-money closed beta'],
+    desc: 'Social prediction markets for friend groups on iOS: user-created markets priced by a custom LSMR market maker, friend bets, and live price charts.',
+    stat: ['custom market maker', 'native iOS app', '200-user alpha'],
     links: [
       { label: 'live', href: 'https://getshake.app' },
       { label: 'github', href: 'https://github.com/adithg' },
@@ -65,8 +81,8 @@ export const EXPERIENCE = [
     when: 'nov 2025 to present / remote',
     role: 'co-founder + engineer',
     points: [
-      'Building a real-money social prediction-markets iOS app in Swift/SwiftUI: markets priced by a custom LSMR automated market maker, friend wagers, and live price charts.',
-      'Designed the Supabase backend — wallet with RLS, payout RPC, For-You feed, deep-link invites — and shipped 8 schema migrations with real-time balance updates through a closed beta with real-money payouts.',
+      'Building a social prediction-markets iOS app for friend groups in Swift/SwiftUI: markets priced by a custom LSMR automated market maker, friend bets, and live price charts.',
+      'Designed the Supabase backend (row-level security, settlement RPCs, For-You feed, deep-link invites) and shipped 8+ schema migrations through a 200-user alpha.',
     ],
     tags: ['Swift', 'SwiftUI', 'Supabase', 'LSMR'],
   },
@@ -111,7 +127,7 @@ export const EXPERIENCE = [
     role: 'full stack developer',
     points: [
       'Designed the data model and Django REST API for a scheduling platform supporting 30+ service providers.',
-      'Delivered the full stack — backend, API, and React frontend — from scratch.',
+      'Delivered the full stack (backend, API, and React frontend) from scratch.',
     ],
     tags: ['Django', 'React', 'REST APIs'],
   },
@@ -121,7 +137,7 @@ export const SKILLS = [
   { group: 'languages', items: ['Python', 'TypeScript', 'JavaScript', 'C/C++', 'Go', 'Java', 'Swift', 'SQL', 'Rust'] },
   {
     group: 'ai / ml',
-    items: ['PyTorch', 'TensorFlow', 'SciKit-Learn', 'LangChain', 'Pinecone', 'GPT APIs', 'RAG pipelines', 'LLM evaluation'],
+    items: ['Agent harnesses', 'Claude Code skills + subagents', 'MCP', 'Playwright', 'Prompt-injection evals', 'PyTorch', 'LangChain', 'Pinecone', 'RAG pipelines', 'LLM evaluation'],
   },
   {
     group: 'infra / systems',
@@ -132,6 +148,6 @@ export const SKILLS = [
 
 export const ABOUT = {
   bio1: "I'm a computer science grad from UT Dallas (class of 2026), with coursework in machine learning, AI, advanced algorithms, and computer architecture, and Vice President of Service for Alpha Kappa Psi.",
-  bio2: 'I like the seam where software meets markets: pricing engines, retrieval systems, trading bots, and the infrastructure that keeps them honest.',
-  workingWith: ['Swift + SwiftUI', 'Supabase', 'Python + SciPy', 'PyTorch + torchao', 'LangChain + Pinecone'],
+  bio2: 'Right now I am focused on AI agents: building them, attacking them, and measuring when they can be trusted to act on their own. I also like the seam where software meets markets: pricing engines, retrieval systems, and trading bots.',
+  workingWith: ['Claude Code + Codex', 'Playwright', 'Python', 'Supabase', 'PyTorch + torchao', 'Swift + SwiftUI'],
 };
