@@ -1,8 +1,8 @@
 // Content sourced from Resume 2026
 export const PROFILE = {
   name: ['ADITH', 'GANGALAKUNTA'],
-  role: 'software engineer / ai agents + evals',
-  sub: 'I build AI agents and the infrastructure that keeps them honest: agent harnesses, prompt-injection evals, production RAG, and trading systems.',
+  role: 'software engineer / ai agents',
+  sub: 'I build AI agents and the harnesses they run in: permission layers, 24/7 agent loops, production RAG, and trading systems.',
   email: 'adithg@gmail.com',
   links: {
     github: 'https://github.com/adithg',
