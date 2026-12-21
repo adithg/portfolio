@@ -1,9 +1,7 @@
 import { useEffect, useRef } from 'react';
+import { colors } from '../theme.js';
 
 // Animated canvas visualizations ported from the original anime.js site.
-const ACCENT = '#ff4b33';
-const GREY = '#4a4a4a';
-const FAINT = '#2a2a2a';
 
 function vizMarket() {
   const data = [];
@@ -27,7 +25,7 @@ function vizMarket() {
     const pad = 18,
       cw = w - pad * 2,
       ch = h - pad * 2;
-    ctx.strokeStyle = FAINT;
+    ctx.strokeStyle = s.c.faint;
     ctx.setLineDash([3, 5]);
     ctx.lineWidth = 1;
     ctx.beginPath();
@@ -41,21 +39,21 @@ function vizMarket() {
       const y = pad + (1 - d) * ch;
       i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
     });
-    ctx.strokeStyle = s.hover ? ACCENT : '#bdbdbd';
+    ctx.strokeStyle = s.hover ? s.c.accent : s.c.hi;
     ctx.lineWidth = 1.5;
     ctx.stroke();
     ctx.lineTo(pad + cw, pad + ch);
     ctx.lineTo(pad, pad + ch);
     ctx.closePath();
-    ctx.fillStyle = 'rgba(255,75,51,.05)';
+    ctx.fillStyle = `rgb(${s.c.accentRgb} / .05)`;
     ctx.fill();
     const lx = pad + cw,
       ly = pad + (1 - data[data.length - 1]) * ch;
-    ctx.fillStyle = ACCENT;
+    ctx.fillStyle = s.c.accent;
     ctx.beginPath();
     ctx.arc(lx, ly, 3, 0, 7);
     ctx.fill();
-    ctx.strokeStyle = 'rgba(255,75,51,.4)';
+    ctx.strokeStyle = `rgb(${s.c.accentRgb} / .4)`;
     ctx.beginPath();
     ctx.arc(lx, ly, 3 + ((t % 60) / 60) * 9, 0, 7);
     ctx.stroke();
@@ -73,9 +71,9 @@ function vizCurve() {
     const a = 0.42 + Math.sin(tt * 2.3) * 0.1;
     const b = a + 0.2;
     const gauss = x => Math.exp(-((x - mu) ** 2) / (2 * sg * sg));
-    ctx.fillStyle = 'rgba(255,75,51,.06)';
+    ctx.fillStyle = `rgb(${s.c.accentRgb} / .06)`;
     ctx.fillRect(pad + a * cw, pad, (b - a) * cw, ch);
-    ctx.strokeStyle = s.hover ? ACCENT : GREY;
+    ctx.strokeStyle = s.hover ? s.c.accent : s.c.lo;
     ctx.setLineDash([4, 6]);
     ctx.lineWidth = 1;
     ctx.beginPath();
@@ -95,7 +93,7 @@ function vizCurve() {
         py = pad + ch - y * ch * 0.86;
       i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
     }
-    ctx.strokeStyle = '#bdbdbd';
+    ctx.strokeStyle = s.c.hi;
     ctx.lineWidth = 1.5;
     ctx.stroke();
     ctx.beginPath();
@@ -106,9 +104,9 @@ function vizCurve() {
     }
     ctx.lineTo(pad + b * cw, pad + ch);
     ctx.closePath();
-    ctx.fillStyle = s.hover ? 'rgba(255,75,51,.28)' : 'rgba(255,75,51,.16)';
+    ctx.fillStyle = s.hover ? `rgb(${s.c.accentRgb} / .28)` : `rgb(${s.c.accentRgb} / .16)`;
     ctx.fill();
-    ctx.strokeStyle = FAINT;
+    ctx.strokeStyle = s.c.faint;
     ctx.beginPath();
     ctx.moveTo(pad, pad + ch);
     ctx.lineTo(pad + cw, pad + ch);
@@ -126,7 +124,7 @@ function vizBars() {
     const mid = pad + ch * 0.5;
     const bw = cw / N;
     const tt = t * (s.hover ? 0.05 : 0.025);
-    ctx.strokeStyle = FAINT;
+    ctx.strokeStyle = s.c.faint;
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(pad, mid);
@@ -136,7 +134,7 @@ function vizBars() {
       const v = Math.sin(tt + seeds[i]) * Math.cos(tt * 0.6 + i * 0.5);
       const bh = v * ch * 0.42;
       const strong = Math.abs(v) > 0.72;
-      ctx.fillStyle = strong ? ACCENT : v > 0 ? '#9a9a9a' : '#565656';
+      ctx.fillStyle = strong ? s.c.accent : v > 0 ? s.c.mid : s.c.lo;
       const x = pad + i * bw + bw * 0.22;
       if (bh >= 0) ctx.fillRect(x, mid - bh, bw * 0.56, bh);
       else ctx.fillRect(x, mid, bw * 0.56, -bh);
@@ -176,7 +174,7 @@ function vizMesh() {
         if (d < R * R * 0.16) {
           const depth = (proj[i][2] + proj[j][2]) / 2;
           const al = Math.max(0, (depth + 1) / 2) * 0.25;
-          ctx.strokeStyle = `rgba(180,180,180,${al})`;
+          ctx.strokeStyle = `rgb(${s.c.hiRgb} / ${al})`;
           ctx.beginPath();
           ctx.moveTo(proj[i][0], proj[i][1]);
           ctx.lineTo(proj[j][0], proj[j][1]);
@@ -187,7 +185,7 @@ function vizMesh() {
     proj.forEach(([x, y, z], i) => {
       const front = z > 0;
       const hot = s.hover && i % 9 === 0;
-      ctx.fillStyle = hot ? ACCENT : front ? '#cfcfcf' : '#444';
+      ctx.fillStyle = hot ? s.c.accent : front ? s.c.hi : s.c.lo;
       ctx.beginPath();
       ctx.arc(x, y, front ? 2 : 1.3, 0, 7);
       ctx.fill();
@@ -218,7 +216,7 @@ function vizLatency() {
     const q = p => sorted[Math.floor(p * (sorted.length - 1))];
     const p50 = q(0.5),
       p95 = q(0.95);
-    ctx.strokeStyle = FAINT;
+    ctx.strokeStyle = s.c.faint;
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(pad, pad + ch);
@@ -229,17 +227,17 @@ function vizLatency() {
       const x = pad + i * bw;
       const bh = d * ch * 0.9;
       const over = d > p95;
-      ctx.fillStyle = over ? ACCENT : d > p50 ? '#8a8a8a' : '#4f4f4f';
+      ctx.fillStyle = over ? s.c.accent : d > p50 ? s.c.mid : s.c.lo;
       ctx.fillRect(x + bw * 0.15, pad + ch - bh, bw * 0.7, bh);
     });
     ctx.setLineDash([3, 5]);
-    ctx.strokeStyle = GREY;
+    ctx.strokeStyle = s.c.lo;
     const y50 = pad + ch - p50 * ch * 0.9;
     ctx.beginPath();
     ctx.moveTo(pad, y50);
     ctx.lineTo(pad + cw, y50);
     ctx.stroke();
-    ctx.strokeStyle = s.hover ? ACCENT : 'rgba(255,75,51,.55)';
+    ctx.strokeStyle = s.hover ? s.c.accent : `rgb(${s.c.accentRgb} / .55)`;
     const y95 = pad + ch - p95 * ch * 0.9;
     ctx.beginPath();
     ctx.moveTo(pad, y95);
@@ -265,8 +263,8 @@ export default function Viz({ type = 'market' }) {
       t = 0,
       raf = null,
       visible = false;
-    const state = { hover: false };
-    const card = container.closest('.stack-card') || container;
+    const state = { hover: false, c: colors() };
+    const card = container.closest('[data-viz-host]') || container;
     const enter = () => (state.hover = true);
     const leave = () => (state.hover = false);
     card.addEventListener('mouseenter', enter);
@@ -274,6 +272,7 @@ export default function Viz({ type = 'market' }) {
 
     function frame() {
       ctx.clearRect(0, 0, w, h);
+      state.c = colors();
       draw(ctx, w, h, t, state);
       t += state.hover ? 2 : 1;
       if (!reduced && visible) raf = requestAnimationFrame(frame);

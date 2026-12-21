@@ -32,8 +32,8 @@ export const WORK = [
   {
     name: 'Shake',
     viz: 'market',
-    stack: 'Swift / SwiftUI / Supabase / LSMR',
-    desc: 'Social prediction markets for friend groups on iOS: user-created markets priced by a custom LSMR market maker, friend bets, and live price charts.',
+    stack: 'Swift / SwiftUI / Supabase / LMSR',
+    desc: 'Social prediction markets for friend groups on iOS: user-created markets priced by a custom LMSR market maker, friend bets, and live price charts.',
     stat: ['custom market maker', 'native iOS app', '200-user alpha'],
     links: [
       { label: 'live', href: 'https://getshake.app' },
@@ -81,10 +81,10 @@ export const EXPERIENCE = [
     when: 'nov 2025 to present / remote',
     role: 'co-founder + engineer',
     points: [
-      'Building a social prediction-markets iOS app for friend groups in Swift/SwiftUI: markets priced by a custom LSMR automated market maker, friend bets, and live price charts.',
+      'Building a social prediction-markets iOS app for friend groups in Swift/SwiftUI: markets priced by a custom LMSR automated market maker, friend bets, and live price charts.',
       'Designed the Supabase backend (row-level security, settlement RPCs, For-You feed, deep-link invites) and shipped 8+ schema migrations through a 200-user alpha.',
     ],
-    tags: ['Swift', 'SwiftUI', 'Supabase', 'LSMR'],
+    tags: ['Swift', 'SwiftUI', 'Supabase', 'LMSR'],
   },
   {
     co: 'The Way & True Ventures',
@@ -151,3 +151,4 @@ export const ABOUT = {
   bio2: 'Right now I am focused on AI agents: building them, attacking them, and measuring when they can be trusted to act on their own. I also like the seam where software meets markets: pricing engines, retrieval systems, and trading bots.',
   workingWith: ['Claude Code + Codex', 'Playwright', 'Python', 'Supabase', 'PyTorch + torchao', 'Swift + SwiftUI'],
 };
+
