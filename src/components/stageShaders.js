@@ -39,15 +39,19 @@ uniform vec3 uInk, uHot;
 out vec3 vColor;
 void main() {
   float id = float(gl_InstanceID), heat = iPos.w;
-  // at rest a block is a long bar, which extrudes the letters; loose blocks shrink to spinning cubes
-  vec3 size = vec3(vec2(uSize * (1. + heat * .3)), mix(uDepth, uSize * 1.3, heat));
-  vec3 local = (aPos - vec3(0., 0., .5 * (1. - heat))) * size;
+  // at rest a block is a long bar, which extrudes the letters. A loose one shrinks to a cube first and only then
+  // tumbles, so bars never swing through their neighbours.
+  float cube = smoothstep(0., .3, heat), loose = smoothstep(.25, 1., heat);
+  vec3 size = vec3(vec2(uSize * (1. + heat * .3)), mix(uDepth, uSize * 1.3, cube));
+  vec3 local = (aPos - vec3(0., 0., .5 * (1. - cube))) * size;
   vec3 ax = normalize(vec3(hash(id), hash(id + 7.), hash(id + 13.)) - .5 + 1e-4);
-  float an = heat * (hash(id + 3.) * 6.3 + uTime * (1. + 3. * hash(id + 5.)));
+  // bounded, so a small change in heat is always a small change in angle
+  float an = loose * (hash(id + 3.) * 4. - 2. + 1.6 * sin(uTime * (.8 + hash(id + 5.)) + id));
   float c = cos(an), s = sin(an);
   local = local * c + cross(ax, local) * s + ax * dot(ax, local) * (1. - c);
   vec3 nrm = aNormal * c + cross(ax, aNormal) * s + ax * dot(ax, aNormal) * (1. - c);
   vec3 p = iPos.xyz + local;
+  p.z += cube * hash(id + 9.) * uSize; // stops squeezed blocks from sharing a plane and flickering
 
   float front = step(.5, aNormal.z);
   vec3 toL = uLight - p;

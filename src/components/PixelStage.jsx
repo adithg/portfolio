@@ -227,7 +227,7 @@ function createStage(canvas, slot, lines, narrow, reduced) {
         damp = suck;
       } else if (now < wake[i]) damp = air;
       else {
-        const k = (0.03 + q * 0.03) * f;
+        const k = (0.044 + q * 0.006) * f; // nearly equal, so a letter ripples as one surface
         vel[b] += (hx * (1 + gone * q * 1.5) - x) * k;
         vel[b + 1] += (hy + gone * (q - 0.3) * h * 0.9 - y) * k;
         vel[b + 2] += (gone * (200 + q * 1100) - z) * k;
@@ -237,7 +237,7 @@ function createStage(canvas, slot, lines, narrow, reduced) {
             const d = Math.sqrt(d2) || 1, p = (1 - d / R) * 6 * f;
             vel[b] += (dx / d) * p;
             vel[b + 1] += (dy / d) * p;
-            vel[b + 2] += p * (1.2 + q * 2);
+            vel[b + 2] += p * (1.6 + q * 0.8);
           }
         }
         for (const r of ripples) {
