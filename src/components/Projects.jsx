@@ -1,8 +1,7 @@
 import Dots from './Dots';
 import LoraSwap from './LoraSwap';
 import Market from './Market';
-import Reveal from './Reveal';
-import { AWARDS, PROJECTS } from '../data';
+import { PROJECTS } from '../data';
 
 function Links({ links }) {
   return (
@@ -38,46 +37,26 @@ export default function Projects() {
         </div>
       </section>
 
-      <section className="pj pj--kalshi">
-        <div className="wrap">
-          <Reveal className="pj-count">
-            <span>1,142</span> settled trades. Up 20%.
-          </Reveal>
-        </div>
-        <Dots n={1142} className="dots--wide" />
-        <div className="wrap">
-          <Copy p={kalshi} />
-        </div>
-      </section>
-
-      <section className="pj pj--pair">
-        <div className="wrap pj-pair">
+      <section className="pj pj--trio">
+        <div className="wrap pj-trio">
+          <article>
+            <div className="pj-viz">
+              <Dots n={1142} />
+            </div>
+            <p className="pj-cap">1,142 settled trades. Up 20%.</p>
+            <Copy p={kalshi} />
+          </article>
           <article>
             <LoraSwap />
             <Copy p={flux} />
           </article>
           <article>
-            <div className="beats">
+            <div className="pj-viz">
               <Dots n={89} hotLast />
-              <p>89 runs on its own. The last one is where I texted it to stop, and it switched itself off.</p>
             </div>
+            <p className="pj-cap">89 runs. On the last one I texted it to stop, and it switched itself off.</p>
             <Copy p={harness} />
           </article>
-        </div>
-      </section>
-
-      <section className="pj pj--awards">
-        <div className="wrap">
-          <h2>Hackathons</h2>
-          <ul className="aw">
-            {AWARDS.map(a => (
-              <Reveal as="li" key={a.name}>
-                <h3>{a.name}</h3>
-                <p>{a.desc}</p>
-                <p className="aw-won">{a.won}</p>
-              </Reveal>
-            ))}
-          </ul>
         </div>
       </section>
     </>

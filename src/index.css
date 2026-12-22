@@ -453,11 +453,11 @@ nav .wrap {
    sections
    ============================================================ */
 section {
-  padding: clamp(88px, 10vw, 136px) 0;
+  padding: clamp(64px, 7vw, 100px) 0;
 }
 
 .sec-head {
-  margin-bottom: clamp(48px, 6vw, 88px);
+  margin-bottom: clamp(32px, 3.5vw, 52px);
 }
 
 .sec-head h2 {
@@ -479,7 +479,7 @@ section {
   display: grid;
   grid-template-columns: 140px minmax(0, 0.9fr) minmax(0, 1.3fr);
   gap: 32px;
-  padding: 36px 0;
+  padding: 28px 0;
   border-top: 1px solid var(--line);
 }
 
@@ -506,13 +506,6 @@ section {
   font-size: 16px;
 }
 
-.xp-when {
-  margin-top: 4px;
-  font-family: var(--mono);
-  font-size: 11.5px;
-  color: var(--dimmer);
-}
-
 .xp-body li {
   color: var(--dim);
   font-size: 16px;
@@ -532,64 +525,6 @@ section {
   font-family: var(--mono);
   font-size: 13px;
   top: 2px;
-}
-
-.xp-tags {
-  margin-top: 18px;
-  font-family: var(--mono);
-  font-size: 11.5px;
-  color: var(--dimmer);
-}
-
-/* ---------- about + stack ---------- */
-#stack {
-  border-top: 1px solid var(--line);
-}
-
-.about-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-  gap: clamp(40px, 6vw, 96px);
-}
-
-.about-bio p {
-  font-size: clamp(20px, 1.8vw, 25px);
-  line-height: 1.35;
-  letter-spacing: -0.01em;
-}
-
-.about-bio p + p {
-  margin-top: 22px;
-  font-size: 17px;
-  line-height: 1.55;
-}
-
-.stack-cols {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 40px 32px;
-}
-
-.stack-col h3 {
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--accent);
-  padding-bottom: 12px;
-  margin-bottom: 12px;
-  border-bottom: 1px solid var(--line);
-}
-
-.stack-col li {
-  font-size: 15.5px;
-  color: var(--dim);
-  line-height: 1.85;
-  transition: color 0.2s var(--ease), transform 0.3s var(--spring);
-}
-
-.stack-col li:hover {
-  color: var(--txt);
-  transform: translateX(6px);
 }
 
 /* ---------- contact ---------- */
@@ -690,8 +625,7 @@ footer .wrap {
    responsive
    ============================================================ */
 @media (max-width: 1080px) {
-  .hero-bottom,
-  .about-grid {
+  .hero-bottom {
     grid-template-columns: minmax(0, 1fr);
   }
   .xp-row {
@@ -730,10 +664,6 @@ footer .wrap {
   }
   .xp-body {
     grid-column: auto;
-  }
-  .stack-cols {
-    grid-template-columns: 1fr 1fr;
-    gap: 32px 20px;
   }
 }
 

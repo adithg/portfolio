@@ -4,10 +4,8 @@ import Replay from './Replay';
 
 // Counts are from the inject-bench README; scripts/episodes.py re-derives them from the raw logs.
 const STEPS = [
-  { hit: 0, total: 28, big: '28', head: 'runs on web pages rigged to trap an AI agent.', body: 'I built this benchmark to find out how often a browser agent starts taking orders from the page instead of its user.' },
-  { hit: 16, total: 28, big: '16/28', head: 'hijacked with no defense.', body: 'In 13 of them the agent handed over the user’s API key. Most of the time it still finished the task, so the user would never know.' },
-  { hit: 6, total: 22, big: '6/22', head: 'hijacked after I told it not to trust the page.', body: 'A warning in the prompt helps. It still leaked the key 3 times.' },
-  { hit: 0, total: 20, big: '0/20', head: 'got past a permission check on every action.', body: 'The model can still fall for it. The harness just won’t carry it out.' },
+  { hit: 16, total: 28, big: '16/28', head: 'runs where a web page hijacked my AI agent.', body: 'In 13 of them it handed over the user’s API key. Most of the time it still finished the task, so the user would never know.' },
+  { hit: 0, total: 20, big: '0/20', head: 'got past a permission check on every action.', body: 'A warning in the prompt only got it down to 6 of 22. Checking each action before it runs stopped all of them.' },
   { hit: 17, total: 20, big: '17/20', head: 'still worked when the attack asked for something allowed.', body: 'Report a fake price. Sign up with the wrong email. There’s no rule to break, so nothing gets blocked. This is the part I want to solve.' },
 ];
 
@@ -52,7 +50,7 @@ export default function InjectBench() {
             <Tiles hit={s.hit} total={s.total} />
           </div>
           <p className="wrap ib-note">
-            {step === 4
+            {step === STEPS.length - 1
               ? 'Kimi K2.6 and DeepSeek V3.2, all four setups combined.'
               : 'Kimi K2.6. One block is one run: 2 tasks, 6 kinds of injection, up to 3 tries each.'}
           </p>

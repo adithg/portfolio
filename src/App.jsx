@@ -6,7 +6,7 @@ import Projects from './components/Projects';
 import Reveal from './components/Reveal';
 import './components/hero.css';
 import './work.css';
-import { PROFILE, EXPERIENCE, SKILLS, ABOUT } from './data';
+import { PROFILE, AWARDS, EXPERIENCE, SKILLS, ABOUT } from './data';
 
 function Clock() {
   const fmt = () =>
@@ -117,62 +117,54 @@ function Hero() {
   );
 }
 
+function Job({ x }) {
+  return (
+    <li className="xp-row">
+      <p className="xp-yr">{x.yr}</p>
+      <div className="xp-head">
+        <h3>{x.co}</h3>
+        <p className="xp-role">{x.role}</p>
+      </div>
+      <ul className="xp-body">
+        {x.points.map(p => (
+          <li key={p}>{p}</li>
+        ))}
+      </ul>
+    </li>
+  );
+}
+
 function Experience() {
   return (
     <section id="experience">
       <div className="wrap">
-        <SecHead>
-          Where I&apos;ve worked.
-        </SecHead>
+        <SecHead>Where I&apos;ve worked.</SecHead>
         <ol className="xp">
-          {EXPERIENCE.map(x => (
-            <Reveal as="li" className="xp-row" key={x.co}>
-              <p className="xp-yr">{x.yr}</p>
-              <div className="xp-head">
-                <h3>{x.co}</h3>
-                <p className="xp-role">{x.role}</p>
-                <p className="xp-when">{x.when}</p>
-              </div>
-              <div className="xp-body">
-                <ul>
-                  {x.points.map(p => (
-                    <li key={p}>{p}</li>
-                  ))}
-                </ul>
-                <p className="xp-tags">{x.tags.join(' / ')}</p>
-              </div>
-            </Reveal>
+          {EXPERIENCE.slice(0, 2).map(x => (
+            <Job key={x.co} x={x} />
           ))}
         </ol>
-      </div>
-    </section>
-  );
-}
-
-function Stack() {
-  return (
-    <section id="stack">
-      <div className="wrap">
-        <SecHead>
-          Agents, systems, and the seam where software meets markets.
-        </SecHead>
-        <div className="about-grid">
-          <Reveal className="about-bio">
-            <p>{ABOUT.bio2}</p>
-            <p className="dim">{ABOUT.bio1}</p>
-          </Reveal>
-          <div className="stack-cols">
-            {SKILLS.map((sk, i) => (
-              <Reveal key={sk.group} className="stack-col" style={{ transitionDelay: `${i * 80}ms` }}>
-                <h3>{sk.group}</h3>
-                <ul>
-                  {sk.items.map(it => (
-                    <li key={it}>{it}</li>
-                  ))}
-                </ul>
-              </Reveal>
+        <details className="more">
+          <summary>Earlier work and hackathons</summary>
+          <ol className="xp">
+            {EXPERIENCE.slice(2).map(x => (
+              <Job key={x.co} x={x} />
             ))}
-          </div>
+            {AWARDS.map(a => (
+              <Job key={a.name} x={{ yr: 'hackathon', co: a.name, role: a.won, points: [a.desc] }} />
+            ))}
+          </ol>
+        </details>
+        <div className="about">
+          <p>{ABOUT.bio2}</p>
+          <dl>
+            {SKILLS.map(sk => (
+              <div key={sk.group}>
+                <dt>{sk.group}</dt>
+                <dd>{sk.items.join(', ')}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>
@@ -231,7 +223,6 @@ export default function App() {
         <InjectBench />
         <Projects />
         <Experience />
-        <Stack />
         <Contact />
       </main>
       <footer>
