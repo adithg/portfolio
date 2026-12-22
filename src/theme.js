@@ -11,11 +11,7 @@ export function colors() {
     txt: v('--txt'),
     accent: v('--accent'),
     accentRgb: v('--accent-rgb'),
-    hi: v('--v-hi'),
     hiRgb: v('--v-hi-rgb'),
-    mid: v('--v-mid'),
-    lo: v('--v-lo'),
-    faint: v('--v-faint'),
     line: v('--line-hi'),
   };
   return cache;

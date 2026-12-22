@@ -38,7 +38,7 @@ function sampleTargets(lines, w, h, gap) {
   return pts;
 }
 
-export default function ParticleName({ lines }) {
+export default function ParticleName({ lines, narrow = lines }) {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -50,8 +50,8 @@ export default function ParticleName({ lines }) {
       gap = 5,
       ps = [],
       raf = null,
-      visible = true,
-      t0 = performance.now(),
+      visible = false,
+      t0 = null, // set when first seen, so names further down the page still assemble on screen
       light = 0;
     const mouse = { x: -9999, y: -9999, active: false };
     let ripples = [];
@@ -66,8 +66,8 @@ export default function ParticleName({ lines }) {
       canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       // pixel size grows with width so particle count stays near the 1440 budget on big screens
-      gap = w < 600 ? 2 : w < 1100 ? 4 : Math.max(5, Math.round(w / 288));
-      const targets = sampleTargets(lines, w, h, gap);
+      gap = w < 600 ? 3 : w < 1100 ? 4 : Math.max(5, Math.round(w / 288));
+      const targets = sampleTargets(w < 600 ? narrow : lines, w, h, gap);
       const old = ps;
       ps = targets.map(([tx, ty], i) => {
         const p = old[i];
@@ -202,6 +202,7 @@ export default function ParticleName({ lines }) {
       }
     };
     const onRipple = e => {
+      if (!visible) return;
       const r = canvas.getBoundingClientRect();
       ripples.push({ x: e.detail.x - r.left, y: e.detail.y - r.top, t0: e.detail.t0 });
     };
@@ -213,12 +214,11 @@ export default function ParticleName({ lines }) {
       if (dead) return; // unmounted while fonts loaded (StrictMode does this in dev)
       build();
       if (reduced) return;
-      t0 = performance.now();
-      raf = requestAnimationFrame(frame);
       ro = new ResizeObserver(() => build());
       ro.observe(canvas);
       io = new IntersectionObserver(([e]) => {
         visible = e.isIntersecting;
+        if (visible) t0 ??= performance.now();
         if (visible && raf === null) raf = requestAnimationFrame(frame);
       });
       io.observe(canvas);
@@ -240,7 +240,7 @@ export default function ParticleName({ lines }) {
       window.removeEventListener('hero-ripple', onRipple);
       canvas.removeEventListener('pointerdown', onDown);
     };
-  }, [lines]);
+  }, [lines, narrow]);
 
   return <canvas ref={ref} className="particle-name" aria-hidden="true" />;
 }

@@ -1,8 +1,9 @@
 // Content sourced from Resume 2026
 export const PROFILE = {
   name: ['ADITH', 'GANGALAKUNTA'],
+  nameNarrow: ['ADITH', 'GANGA', 'LAKUNTA'], // 12 letters across a phone is unreadably small
   role: 'software engineer / ai agents',
-  sub: 'I build AI agents and the harnesses they run in: permission layers, 24/7 agent loops, production RAG, and trading systems.',
+  sub: 'I build AI agents and the harnesses they run in: permission layers, autonomous loops, production RAG, and trading systems.',
   email: 'adithg@gmail.com',
   links: {
     github: 'https://github.com/adithg',
@@ -12,65 +13,43 @@ export const PROFILE = {
   resume: '/resume.pdf',
 };
 
-export const WORK = [
-  {
-    name: 'inject-bench',
-    viz: 'bars',
-    stack: 'Python / Playwright / Chrome',
-    desc: 'End-to-end prompt-injection benchmark for browser agents: a multi-step agent that browses, clicks, types and submits, attacked by 7 injection styles and scored by a canary-exfiltration oracle instead of an LLM judge.',
-    stat: ['undefended agents hijacked on 57-75% of attack pages', 'permission layer blocked 33/33 out-of-scope attacks', 'in-scope misdirection still succeeds 17/20'],
-    links: [{ label: 'github', href: 'https://github.com/adithg/inject-bench' }],
-  },
-  {
-    name: 'Agent Harness',
-    viz: 'mesh',
-    stack: 'Claude Code / Codex / Python / launchd',
-    desc: 'My own 24/7 autonomous agent loop: a supervisor runs scheduled headless agent beats, I steer it over Telegram, and guardrails block spending or sending anything without my approval. Custom Claude Code skills and subagents, with Codex as a second agent, on a free-LLM gateway I built.',
-    stat: ['runs 24/7 unattended', 'provider fallback when models are deprecated'],
-    links: [{ label: 'github', href: 'https://github.com/adithg' }],
-  },
-  {
+const GH = 'https://github.com/adithg';
+
+export const PROJECTS = {
+  shake: {
     name: 'Shake',
-    viz: 'market',
-    stack: 'Swift / SwiftUI / Supabase / LMSR',
-    desc: 'Social prediction markets for friend groups on iOS: user-created markets priced by a custom LMSR market maker, friend bets, and live price charts.',
-    stat: ['custom market maker', 'native iOS app', '200-user alpha'],
-    links: [
-      { label: 'live', href: 'https://getshake.app' },
-      { label: 'github', href: 'https://github.com/adithg' },
-    ],
+    desc: 'An iOS app where friend groups make markets on each other. I co-founded it and built the pricing engine, so the odds move with every bet, the same way this one does. 200 people used the alpha.',
+    stack: 'Swift, SwiftUI, Supabase, LMSR',
+    links: [{ label: 'getshake.app', href: 'https://getshake.app' }],
   },
-  {
-    name: 'Kalshi Trading Bot',
-    viz: 'curve',
-    stack: 'Python / TypeScript / SciPy / Supabase',
-    desc: 'Automated market maker quoting both sides of daily weather markets on a CFTC-regulated exchange, plus a live favorite-longshot strategy in hourly BTC markets.',
-    stat: ['+20% return over 1,142 trades', '75% win rate on BTC markets'],
-    links: [{ label: 'github', href: 'https://github.com/adithg' }],
+  kalshi: {
+    name: 'Kalshi trading bot',
+    desc: 'An automated market maker that quotes both sides of daily weather markets on a CFTC-regulated exchange. A second strategy trades hourly BTC markets and wins 75% of the time.',
+    stack: 'Python, TypeScript, SciPy, Supabase',
   },
-  {
+  flux: {
     name: 'FluxServe',
-    viz: 'latency',
-    stack: 'Python / PyTorch / FastAPI / torchao / PEFT',
-    desc: 'Production multi-LoRA inference server for FLUX diffusion models: FP8 quantization, torch.compile, and recompilation-free LoRA hot-swap.',
-    stat: ['p50/p95 latency reporting', 'Prometheus + Docker/NVIDIA deploy'],
-    links: [{ label: 'github', href: 'https://github.com/adithg' }],
+    desc: 'An inference server for FLUX image models that swaps style adapters while it runs, with no recompile and no restart. FP8 quantization, torch.compile, Prometheus metrics.',
+    stack: 'Python, PyTorch, FastAPI, torchao, PEFT',
+    links: [{ label: 'github', href: `${GH}/fluxserve` }],
   },
+  harness: {
+    name: 'Agent harness',
+    desc: 'An agent that worked on a schedule without me. A supervisor started each run, I steered it from Telegram, and it could not spend or send anything without my approval. It ran on free models through an open source gateway I extended.',
+    stack: 'Claude Code, Codex, Python, launchd',
+  },
+};
+
+export const AWARDS = [
   {
     name: 'TrendSent',
-    viz: 'bars',
-    stack: 'React / Node / GPT API / MindsDB',
-    desc: 'ML pipeline turning SEC filings into sentiment scores and DCF projections for comparative equity analytics.',
-    stat: ['3rd place, Goldman Sachs Challenge (1,200 participants)'],
-    links: [{ label: 'devpost', href: 'https://devpost.com/adithg' }],
+    desc: 'Turns SEC filings into sentiment scores and DCF projections, so you can compare companies side by side.',
+    won: '3rd place, Goldman Sachs Challenge, HackUTD (1,200 people)',
   },
   {
     name: 'Midas',
-    viz: 'mesh',
-    stack: 'React / Hume.AI / MindsDB',
-    desc: 'Real-time inference fusing facial-expression analysis with market signals for crypto trading decisions.',
-    stat: ['3rd place, UC Berkeley Cal Hacks (1,600+ participants)'],
-    links: [{ label: 'devpost', href: 'https://devpost.com/adithg' }],
+    desc: 'Reads your face and the market at the same time to inform crypto trades.',
+    won: '3rd place, Infiniti Challenge, Cal Hacks at UC Berkeley (1,600+ people)',
   },
 ];
 
@@ -149,6 +128,5 @@ export const SKILLS = [
 export const ABOUT = {
   bio1: "I'm a computer science grad from UT Dallas (class of 2026), with coursework in machine learning, AI, advanced algorithms, and computer architecture, and Vice President of Service for Alpha Kappa Psi.",
   bio2: 'Right now I am focused on AI agents: building them, attacking them, and measuring when they can be trusted to act on their own. I also like the seam where software meets markets: pricing engines, retrieval systems, and trading bots.',
-  workingWith: ['Claude Code + Codex', 'Playwright', 'Python', 'Supabase', 'PyTorch + torchao', 'Swift + SwiftUI'],
 };
 
