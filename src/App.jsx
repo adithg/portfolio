@@ -1,7 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import InjectBench from './components/InjectBench';
-import ParticleName from './components/ParticleName';
-import PixelField from './components/PixelField';
+import PixelStage from './components/PixelStage';
 import Projects from './components/Projects';
 import Reveal from './components/Reveal';
 import './components/hero.css';
@@ -73,18 +72,19 @@ const NOW = [
 ];
 
 function Hero() {
+  const slot = useRef(null);
   return (
     <header className="hero">
-      <PixelField />
+      <PixelStage lines={PROFILE.name} narrow={PROFILE.nameNarrow} slotRef={slot} />
       <div className="wrap hero-top">
         <p className="kicker hero-kicker">
           {PROFILE.role}
         </p>
-        <p className="kicker hero-hint">move / click anywhere</p>
+        <p className="kicker hero-hint">press and hold</p>
       </div>
       <h1 className="hero-name">
         <span className="sr-only">Adith Gangalakunta</span>
-        <ParticleName lines={PROFILE.name} narrow={PROFILE.nameNarrow} />
+        <span ref={slot} className="stage-slot" />
       </h1>
       <div className="wrap hero-bottom">
         <div className="hero-copy">
@@ -175,6 +175,7 @@ const CLOSER = ['LET’S BUILD', 'SOMETHING'];
 const CLOSER_NARROW = ['LET’S', 'BUILD', 'SOMETHING'];
 
 function Contact() {
+  const slot = useRef(null);
   const [copied, setCopied] = useState(false);
   const copy = async () => {
     try {
@@ -187,10 +188,10 @@ function Contact() {
   };
   return (
     <section id="contact" className="contact">
-      <PixelField />
+      <PixelStage lines={CLOSER} narrow={CLOSER_NARROW} slotRef={slot} />
       <h2 className="contact-h">
         <span className="sr-only">Let&apos;s build something.</span>
-        <ParticleName lines={CLOSER} narrow={CLOSER_NARROW} />
+        <span ref={slot} className="stage-slot" />
       </h2>
       <div className="wrap">
         <div className="contact-row">

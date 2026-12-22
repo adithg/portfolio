@@ -353,12 +353,10 @@ nav .wrap {
   padding: 0 var(--pad);
 }
 
-.particle-name {
+.stage-slot {
   display: block;
   width: 100%;
   height: clamp(200px, 40vh, 460px);
-  cursor: crosshair;
-  touch-action: pan-y;
 }
 
 .hero-bottom {
@@ -644,10 +642,7 @@ footer .wrap {
   .logo-name {
     display: none;
   }
-  .hero-hint {
-    display: none;
-  }
-  .particle-name {
+  .stage-slot {
     height: 120px;
   }
   .now a {
@@ -673,6 +668,7 @@ footer .wrap {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     transition-delay: 0ms !important;

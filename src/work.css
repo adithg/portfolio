@@ -642,33 +642,33 @@ html:not(.js) .tiles {
 }
 
 /* contact reuses the hero's field and particle type */
-.contact > :not(.pixel-field) {
+.contact > :not(.pixel-stage) {
   position: relative;
   z-index: 1;
 }
 
 .contact .contact-h {
   margin: 0 0 48px;
-  padding: 0 clamp(12px, 2vw, 32px);
+  padding: 0 clamp(16px, 3.4vw, 60px);
 }
 
-.contact .particle-name {
+.contact .stage-slot {
   height: clamp(220px, 44vh, 520px);
 }
 
 @media (max-width: 720px) {
-  .hero .particle-name,
-  .contact .particle-name {
+  .hero .stage-slot,
+  .contact .stage-slot {
     height: 58vw;
   }
 }
 
 /* no JavaScript: show the headings the canvases would have drawn */
-html:not(.js) :is(.hero-name, .contact-h) canvas {
+:is(html:not(.js), .no-gl) :is(.hero-name, .contact-h) .stage-slot {
   display: none;
 }
 
-html:not(.js) :is(.hero-name, .contact-h) .sr-only {
+:is(html:not(.js), .no-gl) :is(.hero-name, .contact-h) .sr-only {
   position: static;
   width: auto;
   height: auto;
