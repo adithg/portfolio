@@ -67,7 +67,7 @@ function SecHead({ children }) {
 const NOW = [
   ['building', 'Shake', 'social prediction markets on iOS'],
   ['research', 'inject-bench', 'prompt-injection benchmark for browser agents'],
-  ['built', 'Agent harness', 'an agent loop I steered over Telegram'],
+  ['trained', 'Room segmentation', 'a vision model for NVIDIA Jetson'],
   ['shipped', 'Kalshi bot + FluxServe', 'market making, multi-LoRA inference'],
 ];
 

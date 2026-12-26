@@ -1,6 +1,7 @@
 import Dots from './Dots';
 import LoraSwap from './LoraSwap';
 import Market from './Market';
+import SegView from './SegView';
 import { PROJECTS } from '../data';
 
 function Links({ links }) {
@@ -27,7 +28,7 @@ function Copy({ p }) {
 }
 
 export default function Projects() {
-  const { shake, kalshi, flux, harness } = PROJECTS;
+  const { shake, kalshi, flux, seg } = PROJECTS;
   return (
     <>
       <section className="pj pj--shake">
@@ -51,11 +52,8 @@ export default function Projects() {
             <Copy p={flux} />
           </article>
           <article>
-            <div className="pj-viz">
-              <Dots n={89} hotLast />
-            </div>
-            <p className="pj-cap">89 runs. On the last one I texted it to stop, and it switched itself off.</p>
-            <Copy p={harness} />
+            <SegView />
+            <Copy p={seg} />
           </article>
         </div>
       </section>
