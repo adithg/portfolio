@@ -1,7 +1,7 @@
 import { useSketch } from '../hooks';
 
 // n squares that fill in as a wave the first time they're seen, and lift under the cursor.
-export default function Dots({ n, hotLast = false, className = '' }) {
+export default function Dots({ n, className = '' }) {
   const [ref, wake] = useSketch((canvas, reduced) => {
     let w = 0,
       h = 0,
@@ -44,7 +44,7 @@ export default function Dots({ n, hotLast = false, className = '' }) {
             y = Math.floor(i / cols) * cell + cell / 2;
           const near = Math.max(0, 1 - Math.hypot(x - mouse.x, y - mouse.y) / 110) * mouse.on;
           const s = cell * (0.5 + near * 0.42) * (1 + Math.sin(k * Math.PI) * 0.7);
-          ctx.fillStyle = k < 1 || near > 0.3 || (hotLast && i === n - 1) ? hot : ink;
+          ctx.fillStyle = k < 1 || near > 0.3 ? hot : ink;
           ctx.fillRect(x - s / 2, y - s / 2, s, s);
         }
         return !done || Math.abs(mouse.target - mouse.on) > 0.01;

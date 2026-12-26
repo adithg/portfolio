@@ -3,7 +3,7 @@ export const PROFILE = {
   name: ['ADITH', 'GANGALAKUNTA'],
   nameNarrow: ['ADITH', 'GANGA', 'LAKUNTA'], // 12 letters across a phone is unreadably small
   role: 'software engineer / ai agents',
-  sub: 'I build AI agents and the harnesses they run in: permission layers, autonomous loops, production RAG, and trading systems.',
+  sub: 'I build AI agents, production RAG, and trading systems.',
   email: 'adithg@gmail.com',
   links: {
     github: 'https://github.com/adithg',
@@ -33,10 +33,11 @@ export const PROJECTS = {
     stack: 'Python, PyTorch, FastAPI, torchao, PEFT',
     links: [{ label: 'github', href: `${GH}/fluxserve` }],
   },
-  harness: {
-    name: 'Agent harness',
-    desc: 'An agent that worked on a schedule without me. I steered it from Telegram, and it could not spend or send anything without my approval.',
-    stack: 'Claude Code, Codex, Python, launchd',
+  seg: {
+    name: 'Room segmentation',
+    desc: 'A vision model that labels every pixel of a room as wall, floor, desk or chair. I trained a UNet with a 373-image indoor dataset and exported it to ONNX for an NVIDIA Jetson.',
+    stack: 'Python, PyTorch, UNet, ONNX',
+    links: [{ label: 'github', href: `${GH}/JetsonSemanticSegmentation` }],
   },
 };
 
